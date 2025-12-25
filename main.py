@@ -4,10 +4,6 @@ COINS = [50, 25, 10, 5, 2, 1]
 
 
 def find_coins_greedy(amount: int, coins=COINS) -> dict[int, int]:
-    """
-    Жадібний алгоритм: беремо найбільші монети першими.
-    Повертає словник {номінал: кількість}.
-    """
     if amount < 0:
         raise ValueError("amount must be >= 0")
 
@@ -26,17 +22,12 @@ def find_coins_greedy(amount: int, coins=COINS) -> dict[int, int]:
 
 
 def find_min_coins(amount: int, coins=COINS) -> dict[int, int]:
-    """
-    Динамічне програмування (мінімальна кількість монет).
-    dp[x] = мін. кількість монет для суми x
-    parent[x] = монета, яку взяли останньою для отримання dp[x]
-    """
     if amount < 0:
         raise ValueError("amount must be >= 0")
     if amount == 0:
         return {}
 
-    coins = sorted(coins)  # для стабільного відновлення рішення
+    coins = sorted(coins) 
     INF = amount + 1
 
     dp = [INF] * (amount + 1)
@@ -56,9 +47,8 @@ def find_min_coins(amount: int, coins=COINS) -> dict[int, int]:
         parent[s] = best_coin
 
     if dp[amount] >= INF:
-        return {}  # якщо раптом неможливо (для наших монет з 1 — завжди можливо)
+        return {}
 
-    # Відновлення відповіді
     res: dict[int, int] = {}
     cur = amount
     while cur > 0:
@@ -94,5 +84,4 @@ if __name__ == "__main__":
     print("Greedy:", find_coins_greedy(amount))
     print("DP:    ", find_min_coins(amount))
 
-    # приклад порівняння на більших сумах
     _benchmark([113, 1000, 10_000, 50_000], repeats=300)
